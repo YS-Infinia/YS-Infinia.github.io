@@ -4,11 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b16">
-  <title>YS Infinia | Official Website</title>
-  <meta name="description" content="Welcome to YS Infinia. Discover our apps, updates and downloads.">
+  <meta name="theme-color" content="#070b18">
+  <meta name="description" content="YS Infinia creates digital products, applications and experiences. Explore our projects and latest updates.">
+  <title>YS Infinia | Digital Experiences</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --bg: #070b18;
+      --surface: rgba(17, 26, 49, 0.72);
+      --surface2: #101a30;
+      --text: #f4f7ff;
+      --muted: #9aa8c2;
+      --blue: #3984ff;
+      --cyan: #36e4f5;
+      --border: rgba(139, 173, 255, 0.15);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -17,188 +32,703 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #080b16;
-      color: #f5f7ff;
+      font-family: "DM Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
       line-height: 1.6;
     }
 
-    header {
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #ffffff15;
-      position: sticky;
-      top: 0;
-      background: #080b16ee;
-      backdrop-filter: blur(14px);
-      z-index: 10;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(39, 104, 255, 0.16), transparent 36%),
+        radial-gradient(ellipse at 85% 35%, rgba(31, 213, 235, 0.09), transparent 34%),
+        radial-gradient(ellipse at 50% 90%, rgba(72, 70, 220, 0.10), transparent 40%);
     }
 
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #70a5ff;
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.15;
+      background-image:
+        linear-gradient(rgba(130, 160, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130, 160, 255, 0.07) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
     }
 
-    nav a {
-      color: #cbd3e8;
+    a {
+      color: inherit;
       text-decoration: none;
-      margin-left: 25px;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 44px));
+      margin: auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 17px 0;
+      background: rgba(7, 11, 24, 0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: -0.7px;
+    }
+
+    .brand-logo {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: white;
+      font-size: 18px;
+      background: linear-gradient(135deg, #347cff, #24d9ed);
+      box-shadow: 0 0 25px rgba(47, 130, 255, 0.35);
+    }
+
+    .brand span:last-child {
+      background: linear-gradient(90deg, #ffffff, #77dfff);
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      color: var(--muted);
       font-size: 14px;
     }
 
-    nav a:hover {
-      color: #70a5ff;
+    .nav-links a {
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-button {
+      padding: 10px 19px;
+      border-radius: 10px;
+      color: white !important;
+      background: linear-gradient(110deg, #347cff, #20bddf);
+      box-shadow: 0 5px 22px rgba(49, 126, 255, 0.2);
+    }
+
+    .menu-button {
+      display: none;
+      border: 1px solid var(--border);
+      color: white;
+      background: var(--surface);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 20px;
+      cursor: pointer;
     }
 
     .hero {
-      min-height: 570px;
-      padding: 100px 8%;
+      min-height: 760px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        radial-gradient(ellipse at 75% 40%, #174b9b55, transparent 45%),
-        radial-gradient(ellipse at 15% 90%, #492c8b44, transparent 40%);
+      align-items: center;
+      padding: 145px 0 90px;
+      position: relative;
     }
 
-    .tag {
-      color: #80adff;
-      font-size: 13px;
-      letter-spacing: 3px;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border: 1px solid rgba(62, 155, 255, 0.28);
+      border-radius: 100px;
+      background: rgba(37, 105, 210, 0.10);
+      color: #8edbff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      margin-bottom: 22px;
     }
 
-    h1 {
-      font-size: clamp(42px, 8vw, 82px);
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 6vw, 76px);
       line-height: 1.08;
-      max-width: 850px;
-      margin-bottom: 25px;
+      letter-spacing: -3.5px;
+      margin: 26px 0 22px;
     }
 
-    h1 span {
-      color: #70a5ff;
+    .gradient-text {
+      background: linear-gradient(100deg, #438bff 5%, #42dff0 90%);
+      background-clip: text;
+      color: transparent;
     }
 
-    .hero p {
-      color: #aeb9d2;
+    .hero-description {
+      max-width: 560px;
+      color: var(--muted);
       font-size: 17px;
-      max-width: 580px;
-      margin-bottom: 32px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 34px;
+      flex-wrap: wrap;
     }
 
     .button {
-      display: inline-block;
-      padding: 13px 25px;
-      background: #3478ed;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 23px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.25s;
     }
 
     .button:hover {
-      background: #5590ff;
+      transform: translateY(-3px);
+    }
+
+    .button-primary {
+      color: white;
+      background: linear-gradient(110deg, #347cff, #20cce3);
+      box-shadow: 0 8px 28px rgba(46, 126, 255, 0.24);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      color: #dce8ff;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .hero-visual {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .orbit {
+      width: 330px;
+      height: 330px;
+      position: absolute;
+      border: 1px solid rgba(70, 153, 255, 0.19);
+      border-radius: 50%;
+      animation: rotate 24s linear infinite;
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 20px var(--cyan);
+    }
+
+    .orbit::before {
+      top: 30px;
+      left: 45px;
+    }
+
+    .orbit::after {
+      right: 25px;
+      bottom: 70px;
+      background: var(--blue);
+      box-shadow: 0 0 20px var(--blue);
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .main-glass {
+      width: 245px;
+      height: 245px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border-radius: 55px;
+      border: 1px solid rgba(119, 184, 255, 0.3);
+      background: linear-gradient(145deg, rgba(54, 118, 255, 0.19), rgba(29, 220, 236, 0.07));
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 90px rgba(38, 116, 255, 0.18), inset 0 0 50px rgba(75, 158, 255, 0.08);
+      transform: rotate(-8deg);
+    }
+
+    .main-glass span {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 85px;
+      font-weight: 700;
+      letter-spacing: -10px;
+      background: linear-gradient(135deg, white, #42dff0);
+      background-clip: text;
+      color: transparent;
+      transform: rotate(8deg);
+    }
+
+    .floating-card {
+      position: absolute;
+      padding: 13px 17px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: rgba(13, 24, 46, 0.86);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      font-size: 12px;
+      color: #dceaff;
+    }
+
+    .floating-card strong {
+      display: block;
+      font-size: 14px;
+      color: white;
+    }
+
+    .float-one {
+      top: 48px;
+      right: -4px;
+    }
+
+    .float-two {
+      bottom: 55px;
+      left: -12px;
     }
 
     section {
-      padding: 85px 8%;
+      padding: 100px 0;
     }
 
-    .section-title {
-      font-size: 35px;
-      margin-bottom: 12px;
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 55px;
     }
 
-    .section-description {
-      color: #9eabc5;
-      margin-bottom: 35px;
-      max-width: 600px;
+    .section-heading h2 {
+      font-size: clamp(32px, 4vw, 46px);
+      letter-spacing: -1.8px;
+      margin: 15px 0;
     }
 
-    .cards {
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .app-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
     }
 
-    .card {
-      background: #11182a;
-      border: 1px solid #ffffff12;
+    .glass-card {
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(20, 34, 62, 0.82), rgba(11, 20, 39, 0.78));
+      backdrop-filter: blur(18px);
+      border-radius: 22px;
       padding: 30px;
-      border-radius: 14px;
-      transition: 0.2s;
+      transition: 0.3s;
     }
 
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #508cff80;
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(73, 163, 255, 0.4);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.2);
     }
 
-    .card-icon {
-      font-size: 32px;
-      margin-bottom: 18px;
+    .app-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #347cff, #24d5e8);
+      box-shadow: 0 8px 25px rgba(45, 124, 255, 0.2);
     }
 
-    .card h3 {
-      font-size: 21px;
-      margin-bottom: 10px;
+    .app-card h3 {
+      font-size: 24px;
+      margin: 22px 0 8px;
     }
 
-    .card p {
-      color: #aeb9d2;
+    .app-card p {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 52px;
+    }
+
+    .app-footer {
+      margin-top: 25px;
+      padding-top: 19px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status {
+      font-size: 11px;
+      color: #7fe4f0;
+      background: rgba(39, 202, 223, 0.10);
+      border: 1px solid rgba(39, 202, 223, 0.18);
+      padding: 6px 10px;
+      border-radius: 50px;
+    }
+
+    .text-link {
+      font-size: 13px;
+      color: #7ccfff;
+      font-weight: 700;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(15, 26, 48, 0.55);
+    }
+
+    .feature-symbol {
+      font-size: 25px;
+      margin-bottom: 17px;
+      color: var(--cyan);
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .about-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+      padding: 45px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background: linear-gradient(130deg, rgba(26, 50, 91, 0.52), rgba(12, 23, 43, 0.7));
+    }
+
+    .about-box h2 {
+      font-size: 39px;
+      line-height: 1.2;
+      margin: 16px 0;
+      letter-spacing: -1.5px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(5, 12, 27, 0.38);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 27px;
+      color: #74dfff;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .contact-box {
+      text-align: center;
+      padding: 65px 25px;
+      border: 1px solid rgba(75, 151, 255, 0.23);
+      border-radius: 25px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(46, 117, 255, 0.17), transparent 65%),
+        rgba(14, 25, 47, 0.72);
+    }
+
+    .contact-box h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin: 15px 0;
+      letter-spacing: -1.5px;
+    }
+
+    .contact-box p {
+      max-width: 500px;
+      margin: 0 auto;
+      color: var(--muted);
       font-size: 14px;
     }
 
-    .about {
-      background: #0d1322;
-    }
-
-    .contact {
-      text-align: center;
-    }
-
-    .contact p {
-      color: #aeb9d2;
-      margin: 15px auto 25px;
-      max-width: 550px;
+    .contact-box .button {
+      margin-top: 28px;
     }
 
     footer {
-      padding: 25px 8%;
-      text-align: center;
-      color: #8491aa;
-      border-top: 1px solid #ffffff15;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      color: #7f8ca6;
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      color: #9aa8c2;
       font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      header {
-        padding: 18px 5%;
-        flex-direction: column;
-        gap: 12px;
-      }
+    .footer-links a:hover {
+      color: white;
+    }
 
-      nav a {
-        margin: 0 9px;
-        font-size: 13px;
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
       }
 
       .hero {
-        min-height: 500px;
-        padding: 75px 6%;
+        min-height: auto;
+        padding-top: 145px;
+      }
+
+      .hero-visual {
+        min-height: 350px;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-box {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 34px, 1120px);
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 17px;
+        right: 17px;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: rgba(9, 17, 34, 0.97);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-button {
+        text-align: center;
+      }
+
+      .hero {
+        padding: 125px 0 55px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        letter-spacing: -2.4px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .hero-visual {
+        min-height: 300px;
+      }
+
+      .orbit {
+        width: 260px;
+        height: 260px;
+      }
+
+      .main-glass {
+        width: 195px;
+        height: 195px;
+        border-radius: 42px;
+      }
+
+      .main-glass span {
+        font-size: 68px;
+      }
+
+      .float-one {
+        right: -2px;
+      }
+
+      .float-two {
+        left: -2px;
       }
 
       section {
-        padding: 65px 6%;
+        padding: 70px 0;
+      }
+
+      .app-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .glass-card {
+        padding: 25px;
+      }
+
+      .about-box {
+        padding: 27px;
+      }
+
+      .about-box h2 {
+        font-size: 32px;
+      }
+
+      .contact-box {
+        padding: 48px 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -206,82 +736,281 @@
 
 <body>
 
-  <header>
-    <div class="logo">YS INFINIA</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#apps">Apps</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-logo">Y</span>
+        <span>YS Infinia</span>
+      </a>
+
+      <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#apps">Applications</a>
+        <a href="#features">Our Focus</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-button">Get in Touch</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+
     <section class="hero" id="home">
-      <div class="tag">Welcome to YS Infinia</div>
-      <h1>Ideas into <span>Digital Experiences.</span></h1>
-      <p>
-        Discover our digital products, explore our applications
-        and stay connected with the latest updates from YS Infinia.
-      </p>
-      <a class="button" href="#apps">Explore Our Apps</a>
+      <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Independent Digital Brand
+          </div>
+
+          <h1>
+            Ideas Into<br>
+            <span class="gradient-text">Digital Reality.</span>
+          </h1>
+
+          <p class="hero-description">
+            Welcome to YS Infinia. We create digital products and applications
+            with a focus on useful ideas, thoughtful design and meaningful
+            experiences.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#apps" class="button button-primary">Explore Projects <span>↗</span></a>
+            <a href="#about" class="button button-secondary">Discover More</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="orbit"></div>
+
+          <div class="main-glass">
+            <span>YS</span>
+          </div>
+
+          <div class="floating-card float-one">
+            <strong>Creative Thinking</strong>
+            Digital Ideas
+          </div>
+
+          <div class="floating-card float-two">
+            <strong>Built With Purpose</strong>
+            Technology & Design
+          </div>
+        </div>
+
+      </div>
     </section>
 
     <section id="apps">
-      <h2 class="section-title">Our Applications</h2>
-      <p class="section-description">
-        Explore applications created and published under YS Infinia.
-      </p>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-icon">🌐</div>
-          <h3>Skyline</h3>
-          <p>
-            A social platform designed to connect people
-            and share thoughts through posts and conversations.
-          </p>
-          <p style="margin-top:18px;color:#70a5ff;">
-            Coming soon
-          </p>
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Our Applications</div>
+          <h2>Projects & <span class="gradient-text">Products</span></h2>
+          <p>Explore our applications and discover what we're building.</p>
         </div>
 
-        <div class="card">
-          <div class="card-icon">✨</div>
-          <h3>More Projects</h3>
-          <p>
-            New digital products and projects will be introduced here.
-            Stay connected for future updates.
-          </p>
+        <div class="app-grid">
+
+          <article class="glass-card app-card reveal">
+            <div class="app-icon">S</div>
+            <h3>Skyline</h3>
+            <p>
+              A social platform designed to bring people together through
+              posts, conversations and meaningful connections.
+            </p>
+            <div class="app-footer">
+              <span class="status">Coming Soon</span>
+              <span class="text-link">In Development</span>
+            </div>
+          </article>
+
+          <article class="glass-card app-card reveal">
+            <div class="app-icon">+</div>
+            <h3>More Projects</h3>
+            <p>
+              New ideas and digital products are being explored.
+              Stay connected for future releases and announcements.
+            </p>
+            <div class="app-footer">
+              <span class="status">In Progress</span>
+              <span class="text-link">Coming Soon</span>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <section class="about" id="about">
-      <h2 class="section-title">About YS Infinia</h2>
-      <p class="section-description">
-        YS Infinia is an independent digital brand focused on
-        creating applications and digital experiences.
-        This website is the central place for our products,
-        announcements and updates.
-      </p>
+    <section id="features">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Our Focus</div>
+          <h2>What We <span class="gradient-text">Care About</span></h2>
+          <p>Every project starts with a clear purpose and a focus on the people using it.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card reveal">
+            <div class="feature-symbol">✦</div>
+            <h3>Creative Ideas</h3>
+            <p>Turning fresh ideas into useful digital products and experiences.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-symbol">◇</div>
+            <h3>Thoughtful Design</h3>
+            <p>Clean interfaces and simple experiences that make sense to people.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-symbol">⌘</div>
+            <h3>Technology</h3>
+            <p>Using modern tools and technology to build practical applications.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-symbol">◎</div>
+            <h3>User Experience</h3>
+            <p>Making products easier to understand, navigate and use.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-symbol">↗</div>
+            <h3>Continuous Growth</h3>
+            <p>Learning, improving and developing better products over time.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-symbol">∞</div>
+            <h3>Long Term Vision</h3>
+            <p>Building with a vision that goes beyond a single application.</p>
+          </article>
+
+        </div>
+      </div>
     </section>
 
-    <section class="contact" id="contact">
-      <h2 class="section-title">Stay Connected</h2>
-      <p>
-        Visit our GitHub organization to follow our projects
-        and get the latest development updates.
-      </p>
-      <a class="button" href="https://github.com/YS-Infinia" target="_blank" rel="noopener">
-        Visit GitHub
-      </a>
+    <section id="about">
+      <div class="container">
+        <div class="about-box reveal">
+
+          <div>
+            <div class="eyebrow">About YS Infinia</div>
+            <h2>Building For A <span class="gradient-text">Digital Future.</span></h2>
+            <p>
+              YS Infinia is an independent digital brand focused on creating
+              applications, exploring new ideas and developing useful digital
+              experiences.
+              <br><br>
+              Our goal is simple: build products with purpose, keep improving
+              and make technology more useful in everyday life.
+            </p>
+          </div>
+
+          <div class="about-stats">
+            <div class="stat">
+              <strong>01</strong>
+              <span>Creative Vision</span>
+            </div>
+            <div class="stat">
+              <strong>∞</strong>
+              <span>Future Possibilities</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Independent Vision</span>
+            </div>
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>Digital World</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="eyebrow">Stay Connected</div>
+          <h2>Let's Connect With <span class="gradient-text">YS Infinia.</span></h2>
+          <p>
+            Follow our work, explore our projects and stay updated
+            as we build new digital experiences.
+          </p>
+          <a
+            href="https://github.com/YS-Infinia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button-primary"
+          >
+            Visit Our GitHub <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
-    © 2026 YS Infinia. All rights reserved.
+    <div class="container footer-inner">
+      <a href="#home" class="brand">
+        <span class="brand-logo">Y</span>
+        <span>YS Infinia</span>
+      </a>
+
+      <p class="footer-copy">
+        © <span id="year"></span> YS Infinia. All rights reserved.
+      </p>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#apps">Projects</a>
+        <a href="https://github.com/YS-Infinia" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+  </script>
 
 </body>
 </html>
